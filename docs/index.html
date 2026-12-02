@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>django-unfold-farsi — Drop-in Persian, RTL & Jalali support for Django Unfold</title>
+  <meta
+    name="description"
+    content="Turn django-unfold into a polished right-to-left, Persian-first admin with a single settings helper. Bundles self-hosted Vazirmatn typography, Jalali date & time pickers, ModelAdmin mixins, and i18n-driven RTL overrides."
+  />
+  <meta property="og:title" content="django-unfold-farsi — Persian & RTL for Django Unfold" />
+  <meta
+    property="og:description"
+    content="Drop-in RTL layout overrides, self-hosted Vazirmatn font, Jalali calendar pickers, and Persian-first middleware for django-unfold."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://erfuun.github.io/django-unfold-farsi/" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237e22ce'/%3E%3Cpath d='M10 10h12v3H17.5v9h-3v-9H10v-3z' fill='%23fff'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="django-unfold-farsi home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 6h14v3.2H13.6V19h-3.2V9.2H5V6z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">django-unfold-farsi</span>
+        <span class="version-tag">v0.2.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#preview">Preview</a>
+        <a href="#pickers">Jalali Pickers</a>
+        <a href="#tags">Template Tags</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#checks">Guardrails</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <a
+          class="header-link-btn"
+          href="https://pypi.org/project/django-unfold-farsi/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          PyPI
+        </a>
+
+        <a
+          class="header-link-btn header-link-primary"
+          href="https://github.com/erfuun/django-unfold-farsi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-copy">
+          <h1 class="hero-title hero-enter hero-enter-1">
+            Persian &amp; RTL for Django Unfold, without template forks.
+          </h1>
+          <p class="hero-subtitle hero-enter hero-enter-2">
+            Drop-in right-to-left layout overrides, self-hosted Vazirmatn typography,
+            zero-dependency Jalali date &amp; time pickers, and language-aware middleware—all
+            wired with a single settings helper.
+          </p>
+
+          <div class="hero-actions hero-enter hero-enter-3">
+            <div class="install-box" role="group" aria-label="Install command">
+              <div class="pkg-switcher" role="tablist" aria-label="Package manager">
+                <button type="button" class="pkg-btn is-active" role="tab" aria-selected="true" data-pkg="uv">uv</button>
+                <button type="button" class="pkg-btn" role="tab" aria-selected="false" data-pkg="pip">pip</button>
+              </div>
+              <code class="install-cmd" id="install-cmd">uv add django-unfold-farsi</code>
+              <button type="button" class="copy-btn" id="copy-install-btn" aria-label="Copy install command">
+                <span class="copy-icon-wrap" aria-hidden="true">
+                  <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#quickstart">Quick Start</a>
+              <a class="btn btn-secondary" href="#pickers">Try Jalali Pickers</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Product Preview -->
+        <div class="preview-shell hero-enter hero-enter-4" id="preview" aria-label="Interactive Django Unfold RTL preview">
+          <div class="preview-toolbar">
+            <div class="preview-toolbar-left">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="preview-url" id="preview-url">localhost:8000/admin/orders/order/</span>
+            </div>
+
+            <div class="preview-controls">
+              <div class="segmented" id="lang-segmented" role="group" aria-label="Active Django language">
+                <span class="segmented-thumb" aria-hidden="true"></span>
+                <button type="button" class="seg-btn is-active" data-lang="fa" aria-pressed="true">فارسی (RTL)</button>
+                <button type="button" class="seg-btn" data-lang="en" aria-pressed="false">English (LTR)</button>
+              </div>
+
+              <div class="segmented segmented-compact" id="data-segmented" role="group" aria-label="Preview dataset">
+                <span class="segmented-thumb" aria-hidden="true"></span>
+                <button type="button" class="seg-btn is-active" data-dataset="normal" aria-pressed="true">Demo</button>
+                <button type="button" class="seg-btn" data-dataset="worst" aria-pressed="false">Edge cases</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulated Django Unfold Admin -->
+          <div class="unfold-stage" id="unfold-stage" dir="rtl" data-lang="fa">
+            <aside class="unfold-sidebar" aria-label="Admin sidebar">
+              <div class="unfold-brand">
+                <span class="unfold-logo" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 7h16v3H13.5v8h-3v-8H4V7z" fill="currentColor" />
+                  </svg>
+                </span>
+                <div class="unfold-brand-text">
+                  <strong data-i18n="siteTitle">پنل مدیریت</strong>
+                  <span data-i18n="siteHeader">فروشگاه نمونه</span>
+                </div>
+              </div>
+
+              <div class="unfold-nav-group">
+                <div class="unfold-nav-label" data-i18n="navSection">مدیریت سفارش‌ها</div>
+                <button type="button" class="unfold-nav-item is-active" data-nav="orders">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                    <rect x="9" y="3" width="6" height="4" rx="1" />
+                  </svg>
+                  <span data-i18n="navOrders">سفارش‌ها</span>
+                  <span class="unfold-badge" id="sidebar-count">۱۲</span>
+                </button>
+                <button type="button" class="unfold-nav-item" data-nav="customers">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                  </svg>
+                  <span data-i18n="navCustomers">مشتریان</span>
+                </button>
+                <button type="button" class="unfold-nav-item" data-nav="settings">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                  </svg>
+                  <span data-i18n="navSettings">تنظیمات</span>
+                </button>
+              </div>
+
+              <div class="unfold-lang-note">
+                <span class="unfold-lang-pill" id="active-dir-badge">dir="rtl" · Vazirmatn</span>
+              </div>
+            </aside>
+
+            <div class="unfold-main">
+              <div class="unfold-topbar">
+                <div class="unfold-breadcrumbs" aria-label="Breadcrumb">
+                  <span data-i18n="crumbHome">خانه</span>
+                  <span class="crumb-sep" aria-hidden="true">/</span>
+                  <span data-i18n="crumbApp">فروشگاه</span>
+                  <span class="crumb-sep" aria-hidden="true">/</span>
+                  <strong data-i18n="crumbCurrent">سفارش‌ها</strong>
+                </div>
+
+                <div class="unfold-topbar-right">
+                  <span class="unfold-tz-pill" id="preview-date-chip">چهارشنبه، ۱۱ آذر ۱۴۰۵</span>
+                </div>
+              </div>
+
+              <div class="unfold-content-grid">
+                <div class="unfold-table-wrap">
+                  <div class="unfold-table-header">
+                    <h2 class="unfold-page-title" data-i18n="pageTitle">انتخاب سفارش برای تغییر</h2>
+                    <span class="unfold-count-meta" id="rows-summary">۴ سفارش</span>
+                  </div>
+
+                  <div class="unfold-table-scroll">
+                    <table class="unfold-table">
+                      <thead>
+                        <tr>
+                          <th data-i18n="colId">شناسه</th>
+                          <th data-i18n="colCustomer">مشتری</th>
+                          <th data-i18n="colDate">تاریخ ثبت</th>
+                          <th data-i18n="colStatus">وضعیت</th>
+                        </tr>
+                      </thead>
+                      <tbody id="preview-tbody">
+                        <!-- Populated by app.js -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <aside class="unfold-filter-panel" aria-label="JalaliDateListFilter">
+                  <div class="filter-title" data-i18n="filterTitle">بر اساس تاریخ ثبت</div>
+                  <div class="filter-list" id="filter-list">
+                    <button type="button" class="filter-chip is-active" data-period="all" data-i18n="fAll">همه</button>
+                    <button type="button" class="filter-chip" data-period="today" data-i18n="fToday">امروز</button>
+                    <button type="button" class="filter-chip" data-period="week" data-i18n="fWeek">۷ روز گذشته</button>
+                    <button type="button" class="filter-chip" data-period="month" data-i18n="fMonth">این ماه (جلالی)</button>
+                    <button type="button" class="filter-chip" data-period="year" data-i18n="fYear">امسال (جلالی)</button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-caption">
+            <span>i18n-driven: switch to English and every <code>html[dir="rtl"]</code> rule, Vazirmatn font, and Jalali label steps aside.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Summary -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="principles-grid">
+          <article class="principle-item">
+            <h3>i18n-driven RTL</h3>
+            <p>
+              Every layout override is scoped to <code>html[dir="rtl"]</code>. Switch the active
+              language to English and stock Unfold renders untouched.
+            </p>
+          </article>
+          <article class="principle-item">
+            <h3>Self-hosted Vazirmatn</h3>
+            <p>
+              Ships subsetted variable <code>woff2</code> files (arabic, latin, latin-ext) with
+              no external CDN calls, applied only in RTL mode.
+            </p>
+          </article>
+          <article class="principle-item">
+            <h3>Zero-dependency Jalali</h3>
+            <p>
+              Drop-in <code>ModelAdmin</code>, inline classes, list filters, and a standalone
+              Solar Hijri date &amp; time picker that suppresses Django's broken shortcuts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Jalali Date & Time Pickers -->
+    <section class="section" id="pickers">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive Jalali Date &amp; Time Pickers</h2>
+          <p>
+            Click either input below to test the exact zero-dependency
+            <code>jalali-datepicker.js</code> widget bundled with the package—aware of light/dark
+            theme, RTL layout, and Persian or Latin numerals.
+          </p>
+        </div>
+
+        <div class="playground-card">
+          <div class="playground-controls">
+            <div class="field-group">
+              <label class="field-label" for="demo-jalali-date">
+                <span>JalaliDateWidget</span>
+                <code>DateField</code>
+              </label>
+              <div class="picker-input-wrap">
+                <input
+                  id="demo-jalali-date"
+                  type="text"
+                  class="picker-input"
+                  data-jalali-datepicker="true"
+                  value="1405/09/11"
+                  dir="ltr"
+                  autocomplete="off"
+                />
+                <span class="picker-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                </span>
+              </div>
+              <span class="field-hint">Accepts <code>۱۴۰۵/۰۹/۱۱</code> or <code>1405/09/11</code></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="demo-jalali-time">
+                <span>JalaliTimeWidget</span>
+                <code>TimeField</code>
+              </label>
+              <div class="picker-input-wrap">
+                <input
+                  id="demo-jalali-time"
+                  type="text"
+                  class="picker-input"
+                  data-jalali-timepicker="true"
+                  value="13:30"
+                  dir="ltr"
+                  autocomplete="off"
+                />
+                <span class="picker-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </span>
+              </div>
+              <span class="field-hint">Compact dual-column <code>HH:MM</code> selector</span>
+            </div>
+          </div>
+
+          <div class="playground-inspector" aria-live="polite">
+            <div class="inspector-header">
+              <span>Live Django Form &amp; Python Output</span>
+              <span class="inspector-badge">parse_jalali()</span>
+            </div>
+            <pre class="inspector-code" id="picker-inspector-output"><code># Cleaned Python values returned by JalaliDateField / JalaliTimeField
+cleaned_data = {
+    "delivery_date": datetime.date(2026, 12, 2),
+    "delivery_time": datetime.time(13, 30),
+}
+
+# Formatted with unfold_farsi.format_jalali()
+"۱۴۰۵/۰۹/۱۱ ۱۳:۳۰"  # ۱۱ آذر ۱۴۰۵</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Template Tags & Utilities -->
+    <section class="section" id="tags">
+      <div class="container">
+        <div class="section-head">
+          <h2>Template Tags &amp; Utilities</h2>
+          <p>
+            Load <code>{% load jalali_tags %}</code> in any Django template to format Solar Hijri
+            dates, relative Persian times, and digit conversions without extra setup.
+          </p>
+        </div>
+
+        <div class="tags-explorer">
+          <div class="tags-list" role="tablist" aria-label="jalali_tags examples">
+            <button type="button" class="tag-tab is-active" role="tab" aria-selected="true" data-tag="jdate-default">
+              <span class="tag-name">|jdate</span>
+              <span class="tag-desc">Default numeric date</span>
+            </button>
+            <button type="button" class="tag-tab" role="tab" aria-selected="false" data-tag="jdate-long">
+              <span class="tag-name">|jdate:"j F Y"</span>
+              <span class="tag-desc">Full Persian month</span>
+            </button>
+            <button type="button" class="tag-tab" role="tab" aria-selected="false" data-tag="jdate-latin">
+              <span class="tag-name">|jdate:"Y/m/d:latin"</span>
+              <span class="tag-desc">ASCII digits for charts</span>
+            </button>
+            <button type="button" class="tag-tab" role="tab" aria-selected="false" data-tag="jdatetime">
+              <span class="tag-name">|jdatetime:"j F · H:i"</span>
+              <span class="tag-desc">Date and time combined</span>
+            </button>
+            <button type="button" class="tag-tab" role="tab" aria-selected="false" data-tag="jrelative">
+              <span class="tag-name">|jrelative</span>
+              <span class="tag-desc">Natural Persian relative time</span>
+            </button>
+            <button type="button" class="tag-tab" role="tab" aria-selected="false" data-tag="digits">
+              <span class="tag-name">|persian_digits</span>
+              <span class="tag-desc">Convert numerals anywhere</span>
+            </button>
+          </div>
+
+          <div class="tags-output-card">
+            <div class="tags-code-block">
+              <div class="code-bar">
+                <span>Django Template</span>
+                <button type="button" class="mini-copy-btn" data-copy-target="tag-template-code">Copy</button>
+              </div>
+              <pre><code id="tag-template-code">{% load jalali_tags %}
+
+{{ order.created_at|jdate }}</code></pre>
+            </div>
+
+            <div class="tags-render-box">
+              <div class="tags-render-label">Rendered Output</div>
+              <div class="tags-render-value" id="tag-render-value" dir="rtl">۱۴۰۵/۰۹/۱۱</div>
+              <div class="tags-python-equiv" id="tag-python-equiv">
+                <code>format_jalali(order.created_at, "Y/m/d")</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start & Configuration -->
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <h2>Three steps to RTL Unfold</h2>
+          <p>
+            <code>apply_unfold_farsi_defaults()</code> is non-destructive: it appends package
+            assets after yours, fills a default purple <code>COLORS</code> palette only if omitted,
+            and preserves every key you set.
+          </p>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-header">
+            <div class="segmented" id="code-segmented" role="tablist" aria-label="Configuration files">
+              <span class="segmented-thumb" aria-hidden="true"></span>
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-file="settings">settings.py</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-file="admin">admin.py</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-file="urls">urls.py</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-file="widgets">forms.py</button>
+            </div>
+
+            <button type="button" class="copy-btn" id="copy-code-btn" aria-label="Copy code snippet">
+              <span class="copy-icon-wrap" aria-hidden="true">
+                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+
+          <pre class="code-pre"><code id="quickstart-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Checks Guardrails -->
+    <section class="section" id="checks">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built-in System Check Guardrails</h2>
+          <p>
+            Run <code>python manage.py check</code> to catch common ordering mistakes in
+            <code>INSTALLED_APPS</code> and <code>MIDDLEWARE</code> before they reach production.
+            Toggle a rule below to see the exact diagnostic.
+          </p>
+        </div>
+
+        <div class="checks-layout">
+          <div class="checks-switches">
+            <label class="check-row">
+              <input type="checkbox" id="chk-w001" checked />
+              <span class="check-switch" aria-hidden="true"></span>
+              <span class="check-text">
+                <strong><code>unfold_farsi</code> before <code>unfold</code></strong>
+                <span>Precedence for templates &amp; static assets (<code>unfold_farsi.W001</code>)</span>
+              </span>
+            </label>
+
+            <label class="check-row">
+              <input type="checkbox" id="chk-w002" checked />
+              <span class="check-switch" aria-hidden="true"></span>
+              <span class="check-text">
+                <strong><code>PersianDefaultLanguageMiddleware</code> installed</strong>
+                <span>Overrides browser <code>Accept-Language</code> unless user chose a language (<code>unfold_farsi.W002</code>)</span>
+              </span>
+            </label>
+
+            <label class="check-row">
+              <input type="checkbox" id="chk-w003" checked />
+              <span class="check-switch" aria-hidden="true"></span>
+              <span class="check-text">
+                <strong>Runs before <code>LocaleMiddleware</code></strong>
+                <span>Strips incoming header before Django resolves language (<code>unfold_farsi.W003</code>)</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="terminal-card" aria-live="polite">
+            <div class="terminal-header">
+              <span>$ python manage.py check</span>
+              <span class="terminal-status is-ok" id="terminal-status">0 warnings</span>
+            </div>
+            <pre class="terminal-body" id="terminal-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatibility & Architecture Spec -->
+    <section class="section">
+      <div class="container">
+        <div class="spec-grid">
+          <div class="spec-card">
+            <h3>What's Shipped</h3>
+            <dl class="spec-list">
+              <div>
+                <dt><code>unfold_custom.css</code></dt>
+                <dd>Logical mirroring for <code>ml-*</code>/<code>mr-*</code>, sidebar, select2, tabs, breadcrumbs, and inlines under <code>html[dir="rtl"]</code>.</dd>
+              </div>
+              <div>
+                <dt><code>unfold_custom.js</code></dt>
+                <dd>RTL bulk-actions bar offset mirroring and Alpine <code>changeListWidth</code> initialization.</dd>
+              </div>
+              <div>
+                <dt><code>jalali-datepicker.js</code></dt>
+                <dd>Standalone Solar Hijri calendar &amp; dual-column timepicker with dark/light theme support.</dd>
+              </div>
+              <div>
+                <dt><code>locale/fa/LC_MESSAGES/</code></dt>
+                <dd>Persian catalog for auth screens, SelectFilter JS strings, and Unfold UI copy.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="spec-card">
+            <h3>Compatibility</h3>
+            <table class="compat-table">
+              <thead>
+                <tr>
+                  <th>Dependency</th>
+                  <th>Supported</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Python</td>
+                  <td><code>3.10 – 3.14</code></td>
+                </tr>
+                <tr>
+                  <td>Django</td>
+                  <td><code>4.2 LTS – 6.1</code></td>
+                </tr>
+                <tr>
+                  <td>django-unfold</td>
+                  <td><code>0.20+</code></td>
+                </tr>
+                <tr>
+                  <td>jdatetime</td>
+                  <td><code>5.0+</code></td>
+                </tr>
+                <tr>
+                  <td>RTL Locales</td>
+                  <td><code>fa</code>, <code>ar</code>, <code>he</code>, <code>ur</code>, …</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>django-unfold-farsi</strong>
+        <span>MIT License · Built by <a href="https://github.com/erfuun" target="_blank" rel="noopener noreferrer">Erfan Sadeghinezhad</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/erfuun/django-unfold-farsi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pypi.org/project/django-unfold-farsi/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/erfuun/django-unfold-farsi/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://unfoldadmin.com/" target="_blank" rel="noopener noreferrer">django-unfold</a>
+        <a href="https://github.com/rastikerdar/vazirmatn" target="_blank" rel="noopener noreferrer">Vazirmatn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/jalali-datepicker.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
